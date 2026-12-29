@@ -1,7 +1,7 @@
-- {img: course-sea-bass, name: "Cured sea bass, burnt lemon gel, green curry emulsion, tiger's milk", alt: "Cured sea bass curled into a ring with dill and micro herbs on a dark plate"}
-- {img: course-celeriac, name: "Salt-baked celeriac, pickled celery, celery leaf salad, chive oil", alt: "Celeriac with celery leaves and a pool of green chive oil on a speckled plate"}
-- {img: course-venison, name: "Venison tartare, pickled enoki, egg yolk gel, chive emulsion", alt: "Mound of venison tartare with pickled mushrooms, a pastry crisp and red-veined leaves"}
-- {img: course-octopus, name: "Octopus, potato purée, pickled fennel, confit tomatoes", alt: "Octopus with fennel and tomatoes on a dark plate streaked with green oil"}
-- {img: course-chicken, name: "Sous vide chicken, grilled cabbage with gochujang, labneh, crispy shallots", alt: "Pressed chicken breast beside grilled cabbage with labneh and red sauce on a grey plate"}
-- {img: course-sourdough, name: "Sourdough", alt: "Round sourdough loaf with a floury, open crust"}
-- {img: course-dessert, name: "Sponge, pistachio brittle, honeycomb, chocolate ganache, raspberry gel", alt: "Crescent of sponge, honeycomb and chocolate soil on a pale plate, seen from above"}
+- {img: course-sea-bass, cat: "fish course", name: "Cured sea bass, burnt lemon gel, green curry emulsion, tiger's milk", alt: "Cured sea bass curled into a ring with dill and micro herbs on a dark plate"}
+- {img: course-celeriac, cat: "veg course", name: "Salt-baked celeriac, pickled celery, celery leaf salad, chive oil", alt: "Celeriac with celery leaves and a pool of green chive oil on a speckled plate"}
+- {img: course-venison, cat: "meat course", name: "Venison tartare, pickled enoki, egg yolk gel, chive emulsion", alt: "Mound of venison tartare with pickled mushrooms, a pastry crisp and red-veined leaves"}
+- {img: course-octopus, cat: "fish course", name: "Octopus, potato purée, pickled fennel, confit tomatoes", alt: "Octopus with fennel and tomatoes on a dark plate streaked with green oil"}
+- {img: course-chicken, cat: "meat course", name: "Sous vide chicken, grilled cabbage with gochujang, labneh, crispy shallots", alt: "Pressed chicken breast beside grilled cabbage with labneh and red sauce on a grey plate"}
+- {img: course-sourdough, cat: "course", name: "Sourdough", alt: "Round sourdough loaf with a floury, open crust"}
+- {img: course-dessert, cat: "sweet course", name: "Sponge, pistachio brittle, honeycomb, chocolate ganache, raspberry gel", alt: "Crescent of sponge, honeycomb and chocolate soil on a pale plate, seen from above"}

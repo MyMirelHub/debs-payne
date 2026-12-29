@@ -11,19 +11,24 @@
 <meta property="og:description" content="{{ .Site.Params.description }}">
 <meta property="og:image" content="{{ ((resources.Get "img/poke-bowl.jpg").Resize "1200x jpg q82").Permalink }}">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-<link rel="preload" href="{{ "fonts/caprasimo.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/young-serif.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ $css := resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}">
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="#food">Skip to the food</a>
-<header class="hero">
-  <nav aria-label="Main"><a href="#food">Food</a><a href="#menu">Menus</a><a href="#sea">At sea</a><a href="#macrame">Macramé</a><a href="#contact">Contact</a></nav>
-  <div class="table">
-  {{ range slice (dict "img" "plate-poke" "alt" "Tuna poke bowl with avocado, red cabbage, broccoli and pomegranate") (dict "img" "plate-hummus" "alt" "Bright pink beetroot hummus in a blue patterned bowl") (dict "img" "plate-celeriac" "alt" "Salt-baked celeriac with celery leaves and green chive oil") (dict "img" "plate-melon" "alt" "Melon and Parma ham with nasturtium flowers") (dict "img" "plate-monkfish" "alt" "Monkfish in Parma ham on dark mushroom jus") }}<div class="plate {{ .img }}">{{ partial "pic.html" (dict "img" .img "alt" .alt "sizes" "(min-width: 800px) 36vw, 60vw" "eager" true) }}</div>
-  {{ end }}</div>
-  <div class="hero-text">
-    <h1>Debs Payne</h1>
-    <p>Yacht chef. Fresh, colourful food, made from scratch.</p>
+{{ partial "palms.html" . }}<nav class="bar" aria-label="Main"><a href="#top" class="home">Debs Payne</a><div><a href="#food">Food</a><a href="#menu">Menus</a><a href="#sea">At sea</a><a href="#macrame">Macramé</a><a href="#contact">Contact</a></div></nav>
+<header class="hero" id="top" style="--n:{{ len .Site.Data.table }}">
+  <div class="stage">
+    <div class="grove" aria-hidden="true"><svg class="p1" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p2" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p3" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p4" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg></div>
+    <div class="hero-text">
+      <h1>Debs Payne</h1>
+      <p>Yacht chef. Fresh, colourful food, made from scratch.</p>
+    </div>
+    <div class="fan">
+    {{ range $i, $d := .Site.Data.table }}<button class="plate{{ if eq $i 0 }} on{{ end }}" data-tint="{{ .tint }}" data-name="{{ .name }}" aria-label="Show {{ .name }}">{{ partial "pic.html" (dict "img" .img "alt" .alt "sizes" "(min-width: 800px) 38vw, 78vw" "eager" true) }}</button>
+    {{ end }}</div>
+    <p class="dish" aria-live="polite">{{ (index .Site.Data.table 0).name }}</p>
   </div>
 </header>
 
@@ -40,31 +45,31 @@
 
 <section id="food" class="wide">
   <h2>Food</h2>
-  <div class="plates">
-  {{ range .Site.Data.plates }}<figure>{{ partial "pic.html" (dict "img" .img "alt" .alt "sizes" "(min-width: 1100px) 24vw, (min-width: 700px) 32vw, 47vw") }}<figcaption>{{ .name }}</figcaption></figure>
-  {{ end }}</div>
-</section>
-
-<section class="course" aria-labelledby="course-h">
-  <div class="wide">
-    <div class="course-grid">
-    <div class="course-text"><h2 id="course-h">Back to school</h2>
-    <p class="lead">In autumn 2026 I took the Galley Gang superyacht culinary course. These are from those weeks.</p></div>
-    {{ range .Site.Data.course }}<figure>{{ partial "pic.html" (dict "img" .img "alt" .alt "sizes" "(min-width: 900px) 24vw, 47vw") }}<figcaption>{{ .name }}</figcaption></figure>
-    {{ end }}</div>
+  <div class="tabs filters" role="group" aria-label="Filter the photos">
+    <button data-f="" aria-pressed="true">All</button><button data-f="fish" aria-pressed="false">Fish</button><button data-f="meat" aria-pressed="false">Meat</button><button data-f="veg" aria-pressed="false">Veg</button><button data-f="sweet" aria-pressed="false">Sweet</button><button data-f="course" aria-pressed="false">Galley Gang course</button>
   </div>
+  <p class="course-note" hidden>In autumn 2026 I took the Galley Gang superyacht culinary course. These are from those weeks.</p>
+  <div class="plates">
+  {{ range (.Site.Data.plates | append .Site.Data.course) }}<figure data-c="{{ .cat }}"><button aria-label="Open photo: {{ .name }}">{{ partial "pic.html" (dict "img" .img "alt" .alt "widths" (slice 360 640 1080) "sizes" "(min-width: 900px) 31vw, 47vw") }}</button><figcaption>{{ .name }}</figcaption></figure>
+  {{ end }}</div>
+  <p class="more" hidden><button class="btn">Show all the photos</button></p>
 </section>
 
 <section id="menu" class="menu">
   <div class="wide">
-  <h2>A week of menus</h2>
-  <p class="lead">A sample week for guests. Breakfast is always a fresh continental spread to suit whoever is on board, with sourdough and a couple of extras each morning. There is always ice cream, fruit or a cheeseboard instead of dessert.</p>
+    <h2>A week of menus</h2>
+    <p class="lead">A sample week for guests. Breakfast always comes with a fresh continental spread and sourdough, and there is always ice cream, fruit or a cheeseboard instead of dessert.</p>
+    <div class="tabs days" role="tablist" aria-label="Day">
+    {{ range .Site.Data.menu }}<button role="tab" id="t{{ .day }}" aria-controls="d{{ .day }}" aria-selected="{{ if eq .day 1 }}true{{ else }}false{{ end }}"{{ if ne .day 1 }} tabindex="-1"{{ end }}>Day {{ .day }}</button>
+    {{ end }}</div>
+    {{ range .Site.Data.menu }}<div class="day" role="tabpanel" id="d{{ .day }}" aria-labelledby="t{{ .day }}" tabindex="0">
+      {{ range .meals }}<div><h3>{{ .meal }}</h3>{{ range .dishes }}<p>{{ . }}</p>{{ end }}</div>{{ end }}
+    </div>
+    {{ end }}
   </div>
-  <div class="cards" tabindex="0" role="region" aria-label="Seven days of menus, scroll sideways">
-  {{ range .Site.Data.menu }}<article class="card"><h3>Day {{ .day }}</h3>{{ range .meals }}<h4>{{ .meal }}</h4>{{ range .dishes }}<p>{{ . }}</p>{{ end }}{{ end }}</article>
-  {{ end }}</div>
 </section>
 
+<div class="bay">{{ partial "palma.html" . }}</div>
 <section id="sea" class="wide sea">
   <div class="sea-intro">
     <h2>At sea</h2>
@@ -82,13 +87,13 @@
       <li>RYA Day Skipper</li>
     </ul>
   </div>
-  <ol class="log">
-  {{ range .Site.Data.sea }}<li><h3>{{ .name }}</h3><p><b>{{ .when }}</b> {{ .role }}, {{ .boat }}, {{ .where }}. {{ .note }}.</p></li>
-  {{ end }}</ol>
+  <div class="log">
+  {{ range $i, $y := .Site.Data.sea }}<details name="yacht"{{ if eq $i 0 }} open{{ end }}><summary><span>{{ .name }}</span><small>{{ .when }}</small></summary><p>{{ .role }}, {{ .boat }}, {{ .where }}. {{ .note }}.</p></details>
+  {{ end }}</div>
 </section>
 
 <section id="macrame" class="macrame">
-  <div class="rope" aria-hidden="true"></div>
+  <svg class="cord" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke-linecap="round">{{ $p := "M-20 120C120 40 220 40 300 110S470 210 520 130 440 30 400 110 520 210 640 120 760 30 800 90 740 200 690 130 780 30 900 100 1080 170 1220 90" }}<path pathLength="1" d="{{ $p }}" stroke="#8d7a52" stroke-width="17"/><path pathLength="1" d="{{ $p }}" stroke="#e2d3ae" stroke-width="13"/></g></svg>
   <div class="wide">
     <h2>Carrick Macramé</h2>
     <p class="lead">When I'm home I make things out of rope. Carrick Macramé is my own small business, named after where I'm from in Cornwall. I make wall hangings, plant hangers, straps and dresses, take commissions, and have run workshops in Palma.</p>
@@ -101,6 +106,7 @@
 </main>
 
 <footer id="contact" class="contact">
+  <div class="grove" aria-hidden="true"><svg class="p1" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p2" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p3" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p4" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg></div>
   <h2>Get in touch</h2>
   <p>I'm open to chef and crew chef work, private or charter.</p>
   {{ if .Site.Params.email }}<p><a class="btn" href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></p>
@@ -108,5 +114,8 @@
   <p><a class="btn" href="{{ .Site.Params.instagram }}">Instagram</a> <a class="btn" href="{{ .Site.Params.linkedin }}">LinkedIn</a></p>
   <p class="small">CV and references on request.</p>
 </footer>
+
+<dialog class="viewer" aria-label="Photo viewer"><button class="close" aria-label="Close">×</button><button class="prev" aria-label="Previous photo">←</button><figure><img alt=""><figcaption></figcaption></figure><button class="next" aria-label="Next photo">→</button></dialog>
+{{ $js := resources.Get "js/main.js" | minify | fingerprint }}<script src="{{ $js.RelPermalink }}" defer></script>
 </body>
 </html>
