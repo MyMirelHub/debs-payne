@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Site.Title }}</title>
+<meta name="description" content="{{ .Site.Params.description }}">
+{{ if .Site.Params.draft }}<meta name="robots" content="noindex, nofollow">{{ end }}
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="{{ .Site.Title }}">
+<meta property="og:description" content="{{ .Site.Params.description }}">
+<meta property="og:image" content="{{ ((resources.Get "img/hero-dusk.jpg").Resize "768x jpg q82").Permalink }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+</head>
+<body>
+<a class="skip" href="#food">Skip to the food</a>
+<header class="hero">
+  <nav aria-label="Main"><a href="#food">Food</a><a href="#menu">Menus</a><a href="#sea">At sea</a><a href="#macrame">Macramé</a><a href="#contact">Contact</a></nav>
+  <div class="hero-text">
+    <h1>Debs Payne</h1>
+    <p class="role">Yacht chef</p>
+    <p>Fresh, colourful food, cooked from scratch at sea.</p>
+  </div>
+  <div class="hero-pic">{{ partial "pic.html" (dict "img" "hero-dusk" "widths" (slice 480 768) "sizes" "(min-width: 800px) 55vw, 100vw" "eager" true "alt" "Fish with ribbons of carrot, beetroot and roasted citrus in a white bowl, with two sailing boats at anchor behind at dusk") }}</div>
+</header>
+
+<main>
+<section class="about wrap" id="about">
+  {{ partial "pic.html" (dict "img" "debs" "widths" (slice 300 454) "sizes" "(min-width: 800px) 300px, 60vw" "alt" "Debs smiling in a green shirt, with sailing boats at anchor behind her") }}
+  <div>
+    <h2>Hello, I'm Debs</h2>
+    <p>I come from Cornwall and live in Palma de Mallorca. I work on yachts as the chef, although I prefer the term cook.</p>
+    <p>My food is pretty healthy, diverse, wholesome and, I think, darn tasty too. I love Asian and Mediterranean flavours, and I'm happy cooking around dietary requirements.</p>
+    <p>One thing I love about yacht work is that you get to talk to the people you're feeding. In restaurants you rarely find out if the plate was cleared.</p>
+  </div>
+</section>
+
+<section id="food" class="wide">
+  <h2>Food</h2>
+  <div class="plates">
+  {{ range .Site.Data.plates }}<figure>{{ partial "pic.html" (dict "img" .img "alt" .alt "sizes" "(min-width: 1100px) 24vw, (min-width: 700px) 32vw, 47vw") }}<figcaption>{{ .name }}</figcaption></figure>
+  {{ end }}</div>
+</section>
+
+<section class="course" aria-labelledby="course-h">
+  <div class="wide">
+    <div class="course-grid">
+    <div class="course-text"><h2 id="course-h">Back to school</h2>
+    <p class="lead">In autumn 2026 I took the Galley Gang superyacht culinary course. These are from those weeks.</p></div>
+    {{ range .Site.Data.course }}<figure>{{ partial "pic.html" (dict "img" .img "alt" .alt "sizes" "(min-width: 900px) 24vw, 47vw") }}<figcaption>{{ .name }}</figcaption></figure>
+    {{ end }}</div>
+  </div>
+</section>
+
+<section id="menu" class="wrap">
+  <h2>A week of menus</h2>
+  <p class="lead">A sample week for guests. Breakfast is always a fresh continental spread to suit whoever is on board, with sourdough and a couple of extras each morning. There is always ice cream, fruit or a cheeseboard instead of dessert.</p>
+  <div class="days">
+  {{ range .Site.Data.menu }}<details{{ if eq .day 1 }} open{{ end }}><summary>Day {{ .day }}</summary>
+    <div class="card">{{ range .meals }}<h3>{{ .meal }}</h3>{{ range .dishes }}<p>{{ . }}</p>{{ end }}{{ end }}</div></details>
+  {{ end }}</div>
+</section>
+
+<section id="sea" class="wide sea">
+  <div class="sea-intro">
+    <h2>At sea</h2>
+    <p>Sail and motor yachts from 15 to 80 metres, as sole chef on small charter boats and crew chef on bigger ones. I have stood solo watches under sail and cooked on ocean deliveries.</p>
+    {{ partial "pic.html" (dict "img" "porthole" "alt" "Sunset over calm water, seen through a round porthole" "sizes" "(min-width: 900px) 30vw, 92vw") }}
+    <h3>Before yachts</h3>
+    <p>Commis chef up to working the pass at Gylly Beach Café (2007 to 2015), sole chef at Samantha's Kitchen (2010 to 2011), and four ski seasons cooking in chalets for up to 20 guests.</p>
+    <h3>Training</h3>
+    <ul>
+      <li>The Galley Gang superyacht culinary course</li>
+      <li>NVQ Level 2 Professional Cookery</li>
+      <li>Food Hygiene Level 3</li>
+      <li>STCW Basic Safety Training</li>
+      <li>ENG1 seafarer medical</li>
+      <li>RYA Day Skipper</li>
+    </ul>
+  </div>
+  <ol class="log">
+  {{ range .Site.Data.sea }}<li><span class="when">{{ .when }}</span><div><strong>{{ .name }}</strong><span>{{ .boat }}, {{ .where }}</span><span>{{ .role }}. {{ .note }}.</span></div></li>
+  {{ end }}</ol>
+</section>
+
+<section id="macrame" class="macrame">
+  <div class="rope" aria-hidden="true"></div>
+  <div class="wide">
+    <h2>Carrick Macramé</h2>
+    <p class="lead">When I'm home I make things out of rope. Carrick Macramé is my own small business, named after where I'm from in Cornwall. I make wall hangings, plant hangers, straps and dresses, take commissions, and have run workshops in Palma.</p>
+    <div class="makes">
+    {{ range .Site.Data.makes }}<figure>{{ partial "pic.html" (dict "img" .img "alt" .alt "sizes" "(min-width: 900px) 32vw, 47vw") }}<figcaption>{{ .name }}</figcaption></figure>
+    {{ end }}</div>
+    <p><a class="btn" href="{{ .Site.Params.macrame }}">See more on Instagram</a></p>
+  </div>
+</section>
+</main>
+
+<footer id="contact" class="contact">
+  <h2>Get in touch</h2>
+  {{ if .Site.Params.email }}<p><a class="btn" href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></p>
+  {{ else if .Site.Params.draft }}<p class="gap">Email address goes here (Debs to choose)</p>{{ end }}
+  <p><a class="btn" href="{{ .Site.Params.instagram }}">Instagram</a> <a class="btn" href="{{ .Site.Params.linkedin }}">LinkedIn</a></p>
+  <p class="small">CV and references on request.</p>
+</footer>
+</body>
+</html>
