@@ -168,3 +168,4 @@ details p{padding:0 .6rem .9rem;margin:0;max-width:40rem}
 .letters figure:first-child blockquote{font-size:clamp(1.45rem,2.7vw,2.2rem);max-width:62rem}
 .letters figcaption{padding-top:.7rem;color:var(--soft)}
 @media(max-width:640px){.bar a{padding-inline:.5rem;font-size:.9rem}}
+.contact .credit{font-size:.85rem;color:var(--soft);margin:2.5rem 0 0}.credit a{color:inherit}
