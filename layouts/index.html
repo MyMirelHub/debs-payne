@@ -9,20 +9,22 @@
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="{{ .Site.Title }}">
 <meta property="og:description" content="{{ .Site.Params.description }}">
-<meta property="og:image" content="{{ ((resources.Get "img/hero-dusk.jpg").Resize "768x jpg q82").Permalink }}">
+<meta property="og:image" content="{{ ((resources.Get "img/poke-bowl.jpg").Resize "1200x jpg q82").Permalink }}">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="preload" href="{{ "fonts/caprasimo.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ $css := resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}">
 </head>
 <body>
 <a class="skip" href="#food">Skip to the food</a>
 <header class="hero">
   <nav aria-label="Main"><a href="#food">Food</a><a href="#menu">Menus</a><a href="#sea">At sea</a><a href="#macrame">Macramé</a><a href="#contact">Contact</a></nav>
+  <div class="table">
+  {{ range slice (dict "img" "plate-poke" "alt" "Tuna poke bowl with avocado, red cabbage, broccoli and pomegranate") (dict "img" "plate-hummus" "alt" "Bright pink beetroot hummus in a blue patterned bowl") (dict "img" "plate-celeriac" "alt" "Salt-baked celeriac with celery leaves and green chive oil") (dict "img" "plate-melon" "alt" "Melon and Parma ham with nasturtium flowers") (dict "img" "plate-monkfish" "alt" "Monkfish in Parma ham on dark mushroom jus") }}<div class="plate {{ .img }}">{{ partial "pic.html" (dict "img" .img "alt" .alt "sizes" "(min-width: 800px) 36vw, 60vw" "eager" true) }}</div>
+  {{ end }}</div>
   <div class="hero-text">
     <h1>Debs Payne</h1>
-    <p class="role">Yacht chef</p>
-    <p>Fresh, colourful food, cooked from scratch at sea.</p>
+    <p>Yacht chef. Fresh, colourful food, made from scratch.</p>
   </div>
-  <div class="hero-pic">{{ partial "pic.html" (dict "img" "hero-dusk" "widths" (slice 480 768) "sizes" "(min-width: 800px) 55vw, 100vw" "eager" true "alt" "Fish with ribbons of carrot, beetroot and roasted citrus in a white bowl, with two sailing boats at anchor behind at dusk") }}</div>
 </header>
 
 <main>
@@ -53,12 +55,13 @@
   </div>
 </section>
 
-<section id="menu" class="wrap">
+<section id="menu" class="menu">
+  <div class="wide">
   <h2>A week of menus</h2>
   <p class="lead">A sample week for guests. Breakfast is always a fresh continental spread to suit whoever is on board, with sourdough and a couple of extras each morning. There is always ice cream, fruit or a cheeseboard instead of dessert.</p>
-  <div class="days">
-  {{ range .Site.Data.menu }}<details{{ if eq .day 1 }} open{{ end }}><summary>Day {{ .day }}</summary>
-    <div class="card">{{ range .meals }}<h3>{{ .meal }}</h3>{{ range .dishes }}<p>{{ . }}</p>{{ end }}{{ end }}</div></details>
+  </div>
+  <div class="cards" tabindex="0" role="region" aria-label="Seven days of menus, scroll sideways">
+  {{ range .Site.Data.menu }}<article class="card"><h3>Day {{ .day }}</h3>{{ range .meals }}<h4>{{ .meal }}</h4>{{ range .dishes }}<p>{{ . }}</p>{{ end }}{{ end }}</article>
   {{ end }}</div>
 </section>
 
@@ -80,7 +83,7 @@
     </ul>
   </div>
   <ol class="log">
-  {{ range .Site.Data.sea }}<li><span class="when">{{ .when }}</span><div><strong>{{ .name }}</strong><span>{{ .boat }}, {{ .where }}</span><span>{{ .role }}. {{ .note }}.</span></div></li>
+  {{ range .Site.Data.sea }}<li><h3>{{ .name }}</h3><p><b>{{ .when }}</b> {{ .role }}, {{ .boat }}, {{ .where }}. {{ .note }}.</p></li>
   {{ end }}</ol>
 </section>
 
