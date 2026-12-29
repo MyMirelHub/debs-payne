@@ -1,4 +1,4 @@
-baseURL = "https://mymirelhub.github.io/debs-payne/"
+baseURL = "https://debspayne.github.io/"
 languageCode = "en-gb"
 title = "Debs Payne, yacht chef"
 disableKinds = ["taxonomy", "term", "RSS"]
