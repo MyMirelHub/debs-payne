@@ -17,11 +17,6 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install Hugo
-        run: |
-          curl -fsSL -o hugo.deb https://github.com/gohugoio/hugo/releases/download/v0.102.3/hugo_extended_0.102.3_Linux-64bit.deb
-          sudo dpkg -i hugo.deb
-      - run: hugo --minify
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
