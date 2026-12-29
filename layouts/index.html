@@ -44,27 +44,45 @@
   </div>
 </section>
 
+<section class="reference">
+  <figure class="wrap">
+    <blockquote>“Deb showed an exceptional work ethic. She worked tirelessly to satisfy her own lofty standards, which exceeded expectations from myself and guests alike.”</blockquote>
+    <figcaption>Captain, S/Y SeaQuell. Three weeks of guests with same-day turnarounds, September 2026.</figcaption>
+  </figure>
+</section>
+
 <section id="food" class="wide">
   <h2>Food</h2>
   {{ range .Site.Data.food }}<div class="serving" id="{{ .title | urlize }}">
     <div class="serving-title"><h3>{{ .title }}</h3><p class="jump">{{ $here := .title }}{{ range $.Site.Data.food }}{{ if ne .title $here }}<a href="#{{ .title | urlize }}">{{ .title }}</a>{{ end }}{{ end }}</p></div>
     <div class="plates">
-    {{ range .dishes }}<figure><button aria-label="Open photo: {{ .name }}">{{ partial "pic.html" (dict "img" .img "alt" .alt "widths" (slice 360 640 1080) "sizes" "(min-width: 900px) 36vw, 47vw") }}</button><figcaption>{{ .name }}{{ if .course }} <small>From the Galley Gang superyacht course, 2026</small>{{ end }}</figcaption></figure>
+    {{ range .dishes }}<figure><button aria-label="Open photo: {{ .name }}">{{ partial "pic.html" (dict "img" .img "alt" .alt "widths" (slice 360 640 1080) "sizes" "(min-width: 900px) 26vw, 47vw") }}</button><figcaption>{{ .name }}{{ if .course }} <small>From the Galley Gang superyacht course, 2026</small>{{ end }}</figcaption></figure>
     {{ end }}</div>
   </div>
   {{ end }}</section>
 
 <section id="menu" class="menu">
   <div class="wide">
-    <h2>A week of menus</h2>
-    <p class="lead">A sample week for guests. Breakfast always comes with a fresh continental spread and sourdough, and there is always ice cream, fruit or a cheeseboard instead of dessert.</p>
-    <div class="tabs days" role="tablist" aria-label="Day">
-    {{ range .Site.Data.menu }}<button role="tab" id="t{{ .day }}" aria-controls="d{{ .day }}" aria-selected="{{ if eq .day 1 }}true{{ else }}false{{ end }}"{{ if ne .day 1 }} tabindex="-1"{{ end }}>Day {{ .day }}</button>
-    {{ end }}</div>
-    {{ range .Site.Data.menu }}<div class="day" role="tabpanel" id="d{{ .day }}" aria-labelledby="t{{ .day }}" tabindex="0">
-      {{ range .meals }}<div><h3>{{ .meal }}</h3>{{ range .dishes }}<p>{{ . }}</p>{{ end }}</div>{{ end }}
+    <h2>Menus</h2>
+    <div class="tabs who" role="tablist" aria-label="Menus for">
+      <button role="tab" id="t-guests" aria-controls="guests" aria-selected="true">For guests</button><button role="tab" id="t-crew" aria-controls="crew" aria-selected="false" tabindex="-1">For crew</button>
     </div>
-    {{ end }}
+    <div id="guests" role="tabpanel" aria-labelledby="t-guests">
+      <p class="lead">A sample week. Breakfast always comes with a fresh continental spread and sourdough, and there is always ice cream, fruit or a cheeseboard instead of dessert.</p>
+      <div class="tabs days" role="tablist" aria-label="Day">
+      {{ range .Site.Data.menu }}<button role="tab" id="t{{ .day }}" aria-controls="d{{ .day }}" aria-selected="{{ if eq .day 1 }}true{{ else }}false{{ end }}"{{ if ne .day 1 }} tabindex="-1"{{ end }}>Day {{ .day }}</button>
+      {{ end }}</div>
+      {{ range .Site.Data.menu }}<div class="day" role="tabpanel" id="d{{ .day }}" aria-labelledby="t{{ .day }}" tabindex="0">
+        {{ range .meals }}<div><h3>{{ .meal }}</h3>{{ range .dishes }}<p>{{ . }}</p>{{ end }}</div>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+    <div id="crew" role="tabpanel" aria-labelledby="t-crew">
+      <p class="lead">A week of dinners from my eight-week crew plan. Every lunch and dinner has a meat, a fish and a vegetarian option with shared sides, adjusted for each person's diet. Prep lists and provisioning come from the same plan.</p>
+      <div class="crew">
+      {{ range .Site.Data.crew }}<div><p class="fancy">{{ .day }}</p><h3>{{ .theme }}</h3>{{ range .dishes }}<p>{{ . }}</p>{{ end }}</div>
+      {{ end }}</div>
+    </div>
   </div>
 </section>
 
@@ -111,7 +129,7 @@
   {{ if .Site.Params.email }}<p><a class="btn" href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></p>
   {{ else if .Site.Params.draft }}<p class="gap">Email address goes here (Debs to choose)</p>{{ end }}
   <p><a class="btn" href="{{ .Site.Params.instagram }}">Instagram</a> <a class="btn" href="{{ .Site.Params.linkedin }}">LinkedIn</a></p>
-  <p class="small">CV and references on request.</p>
+  <p class="small">CV and full references on request.</p>
 </footer>
 
 <dialog class="viewer" aria-label="Photo viewer"><button class="close" aria-label="Close">×</button><button class="prev" aria-label="Previous photo">←</button><figure><img alt=""><figcaption></figcaption></figure><button class="next" aria-label="Next photo">→</button></dialog>

@@ -62,16 +62,18 @@ box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") put(cur - 1); 
 box.addEventListener("touchstart", e => { start = e.touches[0].clientX; }, { passive: true });
 box.addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - start; if (Math.abs(d) > 45) put(cur + (d < 0 ? 1 : -1)); });
 
-const tabs = $$('[role="tab"]');
-function pick(t, focus) {
-  tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
-  if (focus) t.focus();
-}
-tabs.forEach((t, i) => {
-  t.addEventListener("click", () => pick(t));
-  t.addEventListener("keydown", e => {
-    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+$$('[role="tablist"]').forEach(list => {
+  const tabs = $$('[role="tab"]', list);
+  const pick = (t, focus) => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
   });
+  pick(tabs[0]);
 });
-pick(tabs[0]);
