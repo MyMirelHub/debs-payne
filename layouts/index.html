@@ -1,23 +1,9 @@
 <!doctype html>
 <html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ .Site.Title }}</title>
-<meta name="description" content="{{ .Site.Params.description }}">
-{{ if .Site.Params.draft }}<meta name="robots" content="noindex, nofollow">{{ end }}
-<meta name="color-scheme" content="light dark">
-<meta property="og:title" content="{{ .Site.Title }}">
-<meta property="og:description" content="{{ .Site.Params.description }}">
-<meta property="og:image" content="{{ ((resources.Get "img/poke-bowl.jpg").Resize "1200x jpg q82").Permalink }}">
-<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-<link rel="preload" href="{{ "fonts/young-serif.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-{{ $css := resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}">
-</head>
-<body>
+{{ partial "head.html" . }}<body>
 <script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="#food">Skip to the food</a>
-{{ partial "palms.html" . }}<nav class="bar" aria-label="Main"><a href="#top" class="home">Debs Payne</a><div><a href="#food">Food</a><a href="#menu">Menus</a><a href="#sea">At sea</a><a href="#macrame">Macramé</a><a href="#contact">Contact</a></div></nav>
+{{ partial "palms.html" . }}<nav class="bar" aria-label="Main"><a href="#top" class="home">Debs Payne</a><div><a href="#food">Food</a><a href="#menu">Menus</a><a href="#sea">At sea</a><a href="#contact">Contact</a></div></nav>
 <header class="hero" id="top" style="--n:{{ len .Site.Data.table }}">
   <div class="stage">
     <div class="grove" aria-hidden="true"><svg class="p1" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p2" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p3" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p4" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg></div>
@@ -109,17 +95,6 @@
   {{ end }}</div>
 </section>
 
-<section id="macrame" class="macrame">
-  <svg class="cord" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke-linecap="round">{{ $p := "M-20 120C120 40 220 40 300 110S470 210 520 130 440 30 400 110 520 210 640 120 760 30 800 90 740 200 690 130 780 30 900 100 1080 170 1220 90" }}<path pathLength="1" d="{{ $p }}" stroke="#8d7a52" stroke-width="17"/><path pathLength="1" d="{{ $p }}" stroke="#e2d3ae" stroke-width="13"/></g></svg>
-  <div class="wide">
-    <h2>Carrick Macramé</h2>
-    <p class="lead">When I'm home I make things out of rope. Carrick Macramé is my own small business, named after where I'm from in Cornwall. I make wall hangings, plant hangers, straps and dresses, take commissions, and have run workshops in Palma.</p>
-    <div class="makes">
-    {{ range .Site.Data.makes }}<figure>{{ partial "pic.html" (dict "img" .img "alt" .alt "sizes" "(min-width: 900px) 32vw, 47vw") }}<figcaption>{{ .name }}</figcaption></figure>
-    {{ end }}</div>
-    <p><a class="btn" href="{{ .Site.Params.macrame }}">See more on Instagram</a></p>
-  </div>
-</section>
 </main>
 
 <footer id="contact" class="contact">
@@ -130,6 +105,7 @@
   {{ else if .Site.Params.draft }}<p class="gap">Email address goes here (Debs to choose)</p>{{ end }}
   <p><a class="btn" href="{{ .Site.Params.instagram }}">Instagram</a> <a class="btn" href="{{ .Site.Params.linkedin }}">LinkedIn</a></p>
   <p class="small">CV and full references on request.</p>
+  <p class="small aside">Off duty, I make <a href="{{ "macrame/" | relURL }}">macramé</a>.</p>
 </footer>
 
 <dialog class="viewer" aria-label="Photo viewer"><button class="close" aria-label="Close">×</button><button class="prev" aria-label="Previous photo">←</button><figure><img alt=""><figcaption></figcaption></figure><button class="next" aria-label="Next photo">→</button></dialog>

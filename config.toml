@@ -5,7 +5,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
 enableRobotsTXT = true
 
 [params]
-  description = "Debs Payne is a yacht chef from Cornwall, based in Palma de Mallorca. Photos of her food, a week of sample menus and her time at sea."
+  description = "Debs Payne is a yacht chef from Cornwall, based in Palma de Mallorca. Photos of her food, sample menus for guests and crew, and her time at sea."
   instagram = "https://www.instagram.com/debsfeeds/"
   linkedin = "https://www.linkedin.com/in/debs-payne-8159b678/"
   macrame = "https://www.instagram.com/carrickmacrame/"
