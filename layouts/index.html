@@ -36,24 +36,23 @@
 <section class="about wrap" id="about">
   {{ partial "pic.html" (dict "img" "debs" "widths" (slice 300 454) "sizes" "(min-width: 800px) 300px, 60vw" "alt" "Debs smiling in a green shirt, with sailing boats at anchor behind her") }}
   <div>
-    <h2>Hello, I'm Debs</h2>
-    <p>I come from Cornwall and live in Palma de Mallorca. I work on yachts as the chef, although I prefer the term cook.</p>
-    <p>My food is pretty healthy, diverse, wholesome and, I think, darn tasty too. I love Asian and Mediterranean flavours, and I'm happy cooking around dietary requirements.</p>
-    <p>One thing I love about yacht work is that you get to talk to the people you're feeding. In restaurants you rarely find out if the plate was cleared.</p>
+    <h2>Experienced yacht chef</h2>
+    <p class="fancy">10+&nbsp;years in professional kitchens and 10+&nbsp;years at sea.</p>
+    <p>I have worked on sail and motor yachts from 15 to 80 metres, across the Mediterranean, the Caribbean and the Atlantic. I'm equally at home as sole chef on a small charter yacht or as sous or crew chef on a larger vessel.</p>
+    <p>I cook fresh, colourful food built on whole ingredients rather than processed ones, with a particular love of Asian and Mediterranean flavours, and I adapt easily to dietary requirements.</p>
+    <p>I'm from Cornwall and based in Palma de Mallorca.</p>
   </div>
 </section>
 
 <section id="food" class="wide">
   <h2>Food</h2>
-  <div class="tabs filters" role="group" aria-label="Filter the photos">
-    <button data-f="" aria-pressed="true">All</button><button data-f="fish" aria-pressed="false">Fish</button><button data-f="meat" aria-pressed="false">Meat</button><button data-f="veg" aria-pressed="false">Veg</button><button data-f="sweet" aria-pressed="false">Sweet</button><button data-f="course" aria-pressed="false">Galley Gang course</button>
+  {{ range .Site.Data.food }}<div class="serving" id="{{ .title | urlize }}">
+    <div class="serving-title"><h3>{{ .title }}</h3><p class="jump">{{ $here := .title }}{{ range $.Site.Data.food }}{{ if ne .title $here }}<a href="#{{ .title | urlize }}">{{ .title }}</a>{{ end }}{{ end }}</p></div>
+    <div class="plates">
+    {{ range .dishes }}<figure><button aria-label="Open photo: {{ .name }}">{{ partial "pic.html" (dict "img" .img "alt" .alt "widths" (slice 360 640 1080) "sizes" "(min-width: 900px) 36vw, 47vw") }}</button><figcaption>{{ .name }}{{ if .course }} <small>From the Galley Gang superyacht course, 2026</small>{{ end }}</figcaption></figure>
+    {{ end }}</div>
   </div>
-  <p class="course-note" hidden>In autumn 2026 I took the Galley Gang superyacht culinary course. These are from those weeks.</p>
-  <div class="plates">
-  {{ range (.Site.Data.plates | append .Site.Data.course) }}<figure data-c="{{ .cat }}"><button aria-label="Open photo: {{ .name }}">{{ partial "pic.html" (dict "img" .img "alt" .alt "widths" (slice 360 640 1080) "sizes" "(min-width: 900px) 31vw, 47vw") }}</button><figcaption>{{ .name }}</figcaption></figure>
-  {{ end }}</div>
-  <p class="more" hidden><button class="btn">Show all the photos</button></p>
-</section>
+  {{ end }}</section>
 
 <section id="menu" class="menu">
   <div class="wide">
@@ -73,7 +72,7 @@
 <section id="sea" class="wide sea">
   <div class="sea-intro">
     <h2>At sea</h2>
-    <p>Sail and motor yachts from 15 to 80 metres, as sole chef on small charter boats and crew chef on bigger ones. I have stood solo watches under sail and cooked on ocean deliveries.</p>
+    <p>Charter and owner menus, crew cooking, island provisioning in the Caribbean, ocean-crossing prep, inventories and budgeting. I have also stood solo watches under sail and cooked on ocean deliveries.</p>
     {{ partial "pic.html" (dict "img" "porthole" "alt" "Sunset over calm water, seen through a round porthole" "sizes" "(min-width: 900px) 30vw, 92vw") }}
     <h3>Before yachts</h3>
     <p>Commis chef up to working the pass at Gylly Beach Café (2007 to 2015), sole chef at Samantha's Kitchen (2010 to 2011), and four ski seasons cooking in chalets for up to 20 guests.</p>
@@ -108,7 +107,7 @@
 <footer id="contact" class="contact">
   <div class="grove" aria-hidden="true"><svg class="p1" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p2" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p3" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p4" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg></div>
   <h2>Get in touch</h2>
-  <p>I'm open to chef and crew chef work, private or charter.</p>
+  <p>I'm open to chef work, at sea and ashore.</p>
   {{ if .Site.Params.email }}<p><a class="btn" href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></p>
   {{ else if .Site.Params.draft }}<p class="gap">Email address goes here (Debs to choose)</p>{{ end }}
   <p><a class="btn" href="{{ .Site.Params.instagram }}">Instagram</a> <a class="btn" href="{{ .Site.Params.linkedin }}">LinkedIn</a></p>

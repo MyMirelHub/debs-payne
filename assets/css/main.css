@@ -1,5 +1,6 @@
 @font-face{font-family:"Young Serif";src:url(../fonts/young-serif.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Schibsted;src:url(../fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Caslon;src:url(../fonts/caslon-italic.woff2) format("woff2");font-style:italic;font-display:swap}
 @property --tint{syntax:"<color>";inherits:true;initial-value:#e2d5d8}
 :root{--bg:#f8f8f3;--ink:#222b1f;--soft:#5b6656;--accent:#97245a;--line:#d8dfd1;--herb:#dfe5d3;--card:#fff;--mix:100%;--base:#fff}
 @media(prefers-color-scheme:dark){:root{--bg:#141913;--ink:#f1f4ec;--soft:#b2bdab;--accent:#f0a3c3;--line:#374032;--herb:#1f281c;--card:#1a2118;--mix:9%;--base:#1a2318}.grove{color:#36432f!important}}
@@ -64,17 +65,27 @@ html:not(.js) .plate:not(.on){display:none}
 html:not(.js) .tabs{display:none}
 
 #food{padding-top:0}
-.plates{columns:2;column-gap:clamp(.7rem,1.8vw,1.8rem)}
-@media(min-width:900px){.plates{columns:3}}
+.serving{scroll-margin-top:4rem;padding-bottom:clamp(2.5rem,6vw,5rem)}
+.serving-title{position:sticky;top:3.3rem;z-index:3;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;background:var(--bg);padding:.7rem 0;margin-bottom:.6rem}
+.serving h3{font-size:clamp(1.9rem,3.6vw,3rem);color:var(--accent)}
+.jump{margin:0;display:flex;gap:1.1rem}
+.jump a{color:var(--soft);padding:.3rem 0}
+.plates{columns:2;column-gap:clamp(.6rem,1.2vw,1.1rem)}
+@media(min-width:900px){
+.serving{display:grid;grid-template-columns:15rem 1fr;gap:2.5rem}
+.serving-title{display:block;align-self:start;top:6rem;padding:0;margin:0}
+.jump{flex-direction:column;gap:.1rem;margin-top:1rem}}
+@media(min-width:1300px){.plates{columns:3}}
 figure{margin:0}
-.plates figure{break-inside:avoid;padding-bottom:1.6rem}
-.plates button{display:block;width:100%;padding:0;border:0;background:none;border-radius:12px;overflow:hidden;cursor:zoom-in}
-.plates img{width:100%;transition:scale .5s}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.plates button:hover img{scale:1.04}}
+.plates figure{position:relative;break-inside:avoid;margin-bottom:clamp(.6rem,1.2vw,1.1rem);border-radius:12px;overflow:hidden}
+.plates button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.plates button:focus-visible{outline-offset:-4px;outline-color:#fff}
+.plates img{width:100%;transition:scale .6s}
 figcaption{font-size:.97rem;line-height:1.35;padding-top:.55rem;color:var(--soft)}
-.course-note{max-width:36rem}
-.more{text-align:center;margin:.5rem 0 0}
-
+figcaption small{display:block;font:400 .85rem/1.4 Schibsted,sans-serif;margin-top:.4rem;opacity:.85}
+.plates figcaption{position:absolute;inset:auto 0 0;padding:4.5rem 1.1rem 1.1rem;color:#fff;background:linear-gradient(transparent,#10140fd9 55%);opacity:0;translate:0 10px;transition:opacity .3s,translate .3s;pointer-events:none}
+.plates figure:focus-within:has(:focus-visible) figcaption{opacity:1;translate:0}
+@media(hover:hover){.plates figure:hover figcaption{opacity:1;translate:0}.plates figure:hover img{scale:1.04}}
 .menu{background:var(--herb)}
 .day{display:grid;gap:2rem 3rem;background:var(--card);border-radius:18px;padding:clamp(1.4rem,3.5vw,3rem)}
 .js .day{animation:serve .45s cubic-bezier(.2,.8,.2,1)}
@@ -130,3 +141,6 @@ details p{padding:0 .6rem .9rem;margin:0;max-width:40rem}
 .close{top:1rem;right:1rem}.prev{left:1rem;bottom:1rem}.next{right:1rem;bottom:1rem}
 @media(min-width:800px){.prev,.next{bottom:50%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::details-content{animation:none!important;transition:none!important}}
+.hero-text p,.dish,.fancy,.lead,.jump,.plates figcaption,.viewer figcaption,.makes figcaption,summary small{font-family:Caslon,Georgia,serif;font-style:italic;font-weight:400}
+.dish{font-size:1.15rem;line-height:1.35}.about .fancy{font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.4;color:var(--accent)}.about .fancy{text-wrap:balance}.about h2{margin-bottom:.8rem}
+.lead{line-height:1.6}.viewer figcaption{font-size:1.25rem}

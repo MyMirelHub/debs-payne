@@ -42,38 +42,18 @@ const links = $$(".bar div a"), seen = new IntersectionObserver(es => es.forEach
 }), { rootMargin: "-45% 0px -54% 0px" });
 links.forEach(a => seen.observe($(a.hash)));
 
-const figs = $$(".plates figure"), more = $(".more"), FIRST = 12;
-let filter = "", all = false;
-function show() {
-  let n = 0;
-  figs.forEach(f => {
-    const fits = !filter || f.dataset.c.split(" ").includes(filter);
-    f.hidden = !fits || (!filter && !all && n >= FIRST);
-    if (fits) n++;
-  });
-  more.hidden = !!filter || all;
-  $(".course-note").hidden = filter !== "course";
-}
-const morph = fn => document.startViewTransition && !calm.matches ? document.startViewTransition(fn) : fn();
-$$(".filters button").forEach(b => b.addEventListener("click", () => morph(() => {
-  filter = b.dataset.f;
-  $$(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  show();
-})));
-$("button", more).addEventListener("click", () => { morph(() => { all = true; show(); }); figs[FIRST].querySelector("button").focus({ preventScroll: true }); });
-show();
+const figs = $$(".plates figure");
 
 const box = $(".viewer"), big = $("img", box);
 let cur = 0, start = null;
-const open = () => figs.filter(f => !f.hidden);
 function put(k) {
-  const list = open(); cur = (k + list.length) % list.length;
-  const img = $("img", list[cur]);
+  cur = (k + figs.length) % figs.length;
+  const img = $("img", figs[cur]);
   big.srcset = img.srcset; big.sizes = "94vw"; big.src = img.src; big.alt = img.alt;
   big.width = img.getAttribute("width"); big.height = img.getAttribute("height");
-  $("figcaption", box).textContent = $("figcaption", list[cur]).textContent;
+  $("figcaption", box).innerHTML = $("figcaption", figs[cur]).innerHTML;
 }
-figs.forEach(f => $("button", f).addEventListener("click", () => { put(open().indexOf(f)); box.showModal(); }));
+figs.forEach((f, k) => $("button", f).addEventListener("click", () => { put(k); box.showModal(); }));
 $(".close", box).addEventListener("click", () => box.close());
 $(".prev", box).addEventListener("click", () => put(cur - 1));
 $(".next", box).addEventListener("click", () => put(cur + 1));
