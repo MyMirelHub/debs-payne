@@ -159,9 +159,12 @@ details p{padding:0 .6rem .9rem;margin:0;max-width:40rem}
 .hobby .cord path{animation:tie 2.6s ease-in-out both;animation-timeline:auto}
 .bar .back{padding-inline:0}.bar .back:hover{background:none;text-decoration:underline}
 @media(max-width:640px){.hobby .bar{justify-content:flex-start;padding-inline:1rem}}
-.reference.plain{background:none;margin:0;padding-block:0 clamp(4rem,8vw,7rem)}
-.reference.plain blockquote{font-size:clamp(1.35rem,2.6vw,2.1rem);max-width:58rem}
-#food{padding-bottom:clamp(1rem,2vw,2rem)}
 .hint{color:var(--soft)}
-.log blockquote{margin:0;padding:.2rem .6rem .3rem;font:italic 400 1.25rem/1.45 Caslon,Georgia,serif;color:var(--accent);max-width:40rem}
-.log .by{font-size:.95rem;color:var(--soft)}
+#references{padding-block:0 clamp(4rem,8vw,7rem)}
+.letters{display:grid;gap:0 clamp(2rem,5vw,5rem)}
+@media(min-width:760px){.letters{grid-template-columns:1fr 1fr}.letters figure:first-child{grid-column:1/-1}}
+.letters figure{margin:0;padding:1.5rem 0 1.8rem;border-top:1px solid var(--line)}
+.letters blockquote{margin:0;font:italic 400 clamp(1.3rem,2vw,1.65rem)/1.42 Caslon,Georgia,serif;text-wrap:pretty}
+.letters figure:first-child blockquote{font-size:clamp(1.45rem,2.7vw,2.2rem);max-width:62rem}
+.letters figcaption{padding-top:.7rem;color:var(--soft)}
+@media(max-width:640px){.bar a{padding-inline:.5rem;font-size:.9rem}}

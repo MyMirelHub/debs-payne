@@ -3,7 +3,7 @@
 {{ partial "head.html" . }}<body>
 <script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="#food">Skip to the food</a>
-{{ partial "palms.html" . }}<nav class="bar" aria-label="Main"><a href="#top" class="home">Debs Payne</a><div><a href="#food">Food</a><a href="#menu">Menus</a><a href="#sea">At sea</a><a href="#contact">Contact</a></div></nav>
+{{ partial "palms.html" . }}<nav class="bar" aria-label="Main"><a href="#top" class="home">Debs Payne</a><div><a href="#food">Food</a><a href="#menu">Menus</a><a href="#sea">At sea</a><a href="#references">References</a><a href="#contact">Contact</a></div></nav>
 <header class="hero" id="top" style="--n:{{ len .Site.Data.table }}">
   <div class="stage">
     <div class="grove" aria-hidden="true"><svg class="p1" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p2" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p3" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg><svg class="p4" viewBox="-240 -230 480 1230"><use href="#palm" x="-240" y="-230" width="480" height="1230"/></svg></div>
@@ -46,13 +46,6 @@
     {{ end }}</div>
   </div>
   {{ end }}</section>
-
-<section class="reference plain">
-  <figure class="wide">
-    <blockquote>“As a chef she is extremely professional and well versed in the creation of any cuisine; from mouth watering comfort-food to lean &amp; healthy plates, she was always ready to accommodate anything our guests asked for.”</blockquote>
-    <figcaption>Captain, S/Y Turtle 4. Three Caribbean charters, December 2024 to March 2025.</figcaption>
-  </figure>
-</section>
 
 <section id="menu" class="menu">
   <div class="wide">
@@ -98,11 +91,18 @@
     </ul>
   </div>
   <div>
-  <p class="fancy hint">Open a yacht for the details, and a few words from the people on board.</p>
+  <p class="fancy hint">Open a yacht for the details.</p>
   <div class="log">
-  {{ range $i, $y := .Site.Data.sea }}<details name="yacht"{{ if eq $i 0 }} open{{ end }}><summary><span>{{ .name }}</span><small>{{ .when }}</small></summary><p>{{ .role }}, {{ .boat }}, {{ .where }}. {{ .note }}.</p>{{ with .quote }}<blockquote>“{{ . }}”</blockquote>{{ end }}{{ with .by }}<p class="by">{{ . }}</p>{{ end }}</details>
+  {{ range $i, $y := .Site.Data.sea }}<details name="yacht"{{ if eq $i 0 }} open{{ end }}><summary><span>{{ .name }}</span><small>{{ .when }}</small></summary><p>{{ .role }}, {{ .boat }}, {{ .where }}. {{ .note }}.</p></details>
   {{ end }}</div>
   </div>
+</section>
+
+<section id="references" class="wide">
+  <h2>References</h2>
+  <div class="letters">
+  {{ range .Site.Data.references }}<figure><blockquote>“{{ .quote }}”</blockquote><figcaption>{{ .by }}, {{ .yacht }}{{ with .when }}, {{ . }}{{ end }}</figcaption></figure>
+  {{ end }}</div>
 </section>
 
 </main>
