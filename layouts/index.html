@@ -47,6 +47,13 @@
   </div>
   {{ end }}</section>
 
+<section class="reference plain">
+  <figure class="wide">
+    <blockquote>“As a chef she is extremely professional and well versed in the creation of any cuisine; from mouth watering comfort-food to lean &amp; healthy plates, she was always ready to accommodate anything our guests asked for.”</blockquote>
+    <figcaption>Captain, S/Y Turtle 4. Three Caribbean charters, December 2024 to March 2025.</figcaption>
+  </figure>
+</section>
+
 <section id="menu" class="menu">
   <div class="wide">
     <h2>Menus</h2>
@@ -90,9 +97,12 @@
       <li>RYA Day Skipper</li>
     </ul>
   </div>
+  <div>
+  <p class="fancy hint">Open a yacht for the details, and a few words from the people on board.</p>
   <div class="log">
-  {{ range $i, $y := .Site.Data.sea }}<details name="yacht"{{ if eq $i 0 }} open{{ end }}><summary><span>{{ .name }}</span><small>{{ .when }}</small></summary><p>{{ .role }}, {{ .boat }}, {{ .where }}. {{ .note }}.</p></details>
+  {{ range $i, $y := .Site.Data.sea }}<details name="yacht"{{ if eq $i 0 }} open{{ end }}><summary><span>{{ .name }}</span><small>{{ .when }}</small></summary><p>{{ .role }}, {{ .boat }}, {{ .where }}. {{ .note }}.</p>{{ with .quote }}<blockquote>“{{ . }}”</blockquote>{{ end }}{{ with .by }}<p class="by">{{ . }}</p>{{ end }}</details>
   {{ end }}</div>
+  </div>
 </section>
 
 </main>

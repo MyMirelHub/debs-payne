@@ -159,3 +159,9 @@ details p{padding:0 .6rem .9rem;margin:0;max-width:40rem}
 .hobby .cord path{animation:tie 2.6s ease-in-out both;animation-timeline:auto}
 .bar .back{padding-inline:0}.bar .back:hover{background:none;text-decoration:underline}
 @media(max-width:640px){.hobby .bar{justify-content:flex-start;padding-inline:1rem}}
+.reference.plain{background:none;margin:0;padding-block:0 clamp(4rem,8vw,7rem)}
+.reference.plain blockquote{font-size:clamp(1.35rem,2.6vw,2.1rem);max-width:58rem}
+#food{padding-bottom:clamp(1rem,2vw,2rem)}
+.hint{color:var(--soft)}
+.log blockquote{margin:0;padding:.2rem .6rem .3rem;font:italic 400 1.25rem/1.45 Caslon,Georgia,serif;color:var(--accent);max-width:40rem}
+.log .by{font-size:.95rem;color:var(--soft)}
